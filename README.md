@@ -1,93 +1,33 @@
-# afisha_loyalty_analysis
+# Ticketing Customer Loyalty Analysis
 
+[Русская версия](README_RU.md)
 
+## Business objective
 
-## Getting started
+The study measures repeat purchasing and identifies first-order attributes associated with a second order. It compares device, region, event category, and ticket operator. A separate analysis compares customers with one, two to four, and five or more orders by basket composition, revenue, and time between purchases.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Findings
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The final segmentation covers **more than 21,700 customer profiles** for June–October 2024. Approximately **48%** placed one order, **41%** placed two to four, and **11%** placed five or more.
 
-## Add your files
+| Comparison | Observed result |
+| --- | ---: |
+| Repeat purchase after a desktop / mobile first order | 63.9% / 60.9% |
+| Repeat purchase after an exhibition / sports first order | 63.7% / 55.8% |
+| Mean interval for 2–4 / 5+ orders | 21.33 / 9.96 days |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Data and evaluation design
 
-```
-cd existing_repo
-git remote add origin https://ds-practicum.gitlab.yandexcloud.net/s781725/afisha_loyalty_analysis.git
-git branch -M main
-git push -uf origin main
-```
+The PostgreSQL extract contains **290,611 rows and 14 fields**, including order dates, device, operator, region, event category, ticket count, currency, and revenue. Revenue in tenge was converted to rubles using date-specific rates. Negative revenue was retained as refund activity. First-order attributes and purchase aggregates were joined into customer-level profiles. Order counts above the 99th percentile were excluded from the final comparison. Device and event percentages refer to their specific slices and use their own denominators.
 
-## Integrate with your tools
+## Analyses performed
 
-- [ ] [Set up project integrations](https://ds-practicum.gitlab.yandexcloud.net/s781725/afisha_loyalty_analysis/-/settings/integrations)
+1. **First-order characteristics.** Repeat purchasing was compared across event categories, devices, regions, and operators. Charts emphasize large groups because individual orders can move rates materially in smaller groups.
+2. **Basket and timing.** Purchase-frequency groups were compared by revenue, ticket count, and intervals between purchases. The interval becomes available once customers have returned, so it describes established behavior.
+3. **Feature associations.** PhiK was used to compare categorical and numeric variables. In the full sample, order count had associations of about 0.25 with mean tickets per order and 0.28 with mean purchase interval. Most first-order attributes showed weaker relationships.
 
-## Collaborate with your team
+## Interpretation
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+A retention decision immediately after the first order can use only information available on that date. Purchase intervals remain useful for profiling established customers. A follow-up evaluation would need a common observation window after the initial purchase, a more recent cohort, and an experiment to estimate effects of product interventions. The original transaction extract is not distributed as a separate dataset.
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Tools.** PostgreSQL, SQLAlchemy, pandas, PhiK, Matplotlib, and seaborn.
