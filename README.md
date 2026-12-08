@@ -1,6 +1,6 @@
 # Ticketing Customer Loyalty Analysis
 
-[Русская версия](README_RU.md)
+[Русская версия](README_RU.md) · [**Full analysis in Russian**](afisha_loyalty_analysis.ipynb)
 
 ## Business objective
 
@@ -28,6 +28,11 @@ The PostgreSQL extract contains **290,611 rows and 14 fields**, including order 
 
 ## Interpretation
 
-A retention decision immediately after the first order can use only information available on that date. Purchase intervals remain useful for profiling established customers. A follow-up evaluation would need a common observation window after the initial purchase, a more recent cohort, and an experiment to estimate effects of product interventions. The original transaction extract is not distributed as a separate dataset.
+A retention decision immediately after the first order can use only information available on that date. Purchase intervals remain useful for profiling established customers. A follow-up evaluation would need a common observation window after the initial purchase, a more recent cohort, and an experiment to estimate effects of product interventions. Original transaction data are excluded.
 
 **Tools.** PostgreSQL, SQLAlchemy, pandas, PhiK, Matplotlib, and seaborn.
+
+## Project materials
+
+- [Analysis notebook in Russian](afisha_loyalty_analysis.ipynb)
+
