@@ -36,3 +36,4 @@ A retention decision immediately after the first order can use only information 
 
 - [Analysis notebook in Russian](afisha_loyalty_analysis.ipynb)
 
+The notebook retains the author’s analysis, charts and aggregate results. Previews of individual customer and order records are omitted from this version.
